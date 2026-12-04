@@ -2,6 +2,14 @@
 
 Setiap versi mencantumkan file yang berubah, supaya mudah menimpa file yang tepat di repo.
 
+## v1.22 - Sumber transfer tambahan
+- Ditambahkan transfernewslive.com (Transfer News Live) lewat pencarian Google News per situs (`gn_transfernewslive`); situs ini tidak punya RSS yang terverifikasi, jadi tidak memakai alamat feed tebakan.
+- Sumber transfer baru: `gn_transfer_sites` (footballtransfers.com, transfermarkt, Daily Star, Planet Football), `gn_transfer` (kata kunci transfer, signing, bid, here we go, medical), `gn_transfer_journalists` (Ben Jacobs, Simon Stone, Laurie Whitwell, Samuel Luckhurst, Matt Law, Di Marzio), serta feed RSS Football Transfer Tavern dan Football Shoot (opsional, quiet).
+- Sky Sports: `sky_football` memakai rss/12040 yang ternyata berisi 20 berita terbaru dari semua cabang olahraga; diganti rss/11095 (khusus sepak bola) dan ditambah feed klub rss/11667 (`sky_mufc`).
+- The Athletic: feed klub Man Utd (`athletic_mufc`, quiet; bila 404 cek `/sumber`).
+- Semua sumber baru non-resmi tetap golongan J (dikirim hanya bila mengutip jurnalis tepercaya); pencarian Google News baru diberi jeda 5 menit. Sumber baru dicatat diam-diam di siklus pertama sehingga berita lama tidak membanjir.
+- File: `config/sources.yaml`, `CHANGELOG.md`. Tidak ada perubahan kode, jadi tes otomatis tidak terpengaruh.
+
 ## v1.21 - Perintah /ask, /opini ala fans sepuh
 - Perintah baru `/ask <pertanyaan>` (alias `/tanya`): balas (quote) sebuah berita lalu tanyakan apa saja. Bot menjawab dalam dua bahasa (label [JAWABAN], maksimal 900 karakter per bahasa, dengan garis pemisah, tautan, dan sumber) hanya dari isi artikel yang tersimpan; bila tidak disebut di artikel, bot mengatakannya dan tidak menebak. Aturan headline dan isi berita tidak berubah.
 - `/opini` kini berperan sebagai fans Man Utd sepuh yang paham bola: bahasa lisan santai, tanpa frasa kaku khas AI, maksimal 300 karakter (dijaga kode, `draft.clip`). Kata kunci panjang (`singkat`, `panjang`, `N kalimat`) dihapus karena panjangnya kini tetap.
