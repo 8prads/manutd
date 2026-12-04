@@ -18,7 +18,12 @@ sources:
   - {id: manutd, name: "ManUtd.com", type: rss, url: "https://www.manutd.com/Feeds/NewsSecondRSSFeed", tier: 1, official: true, dedicated: true}
   - {id: bbc_football, name: "BBC Sport", type: rss, url: "https://feeds.bbci.co.uk/sport/0/football/rss.xml?edition=uk", tier: 1, dedicated: false}
   - {id: guardian_mu, name: "The Guardian", type: rss, url: "https://www.theguardian.com/football/manchester-united/rss", tier: 1, dedicated: true}
-  - {id: sky_football, name: "Sky Sports", type: rss, url: "https://www.skysports.com/rss/12040", tier: 1, dedicated: false}
+  # Sky Sports: rss/12040 berisi 20 berita terbaru dari SEMUA cabang olahraga (terlalu sempit), jadi diganti rss/11095 (khusus sepak bola)
+  # dan ditambah feed klub rss/11667 (khusus Man Utd).
+  - {id: sky_football, name: "Sky Sports", type: rss, url: "https://www.skysports.com/rss/11095", tier: 1, dedicated: false}
+  - {id: sky_mufc, name: "Sky Sports", type: rss, url: "https://www.skysports.com/rss/11667", tier: 1, dedicated: true}
+  # The Athletic: bentuk alamat feed klub mengikuti /athletic/rss/football/<klub>/; bila 404 (cek /sumber), nonaktifkan atau perbaiki alamatnya.
+  - {id: athletic_mufc, name: "The Athletic", type: rss, url: "https://www.nytimes.com/athletic/rss/football/manchester-united/", tier: 1, dedicated: true, quiet: true}
   - {id: gn_espn, name: "Google News", type: gnews_rss, query: "Manchester United site:espn.com", tier: 2, dedicated: false}
   - {id: men, name: "Manchester Evening News", type: rss, url: "https://www.manchestereveningnews.co.uk/all-about/manchester-united-fc?service=rss", tier: 1, dedicated: true}
   - {id: f365, name: "Football365", type: rss, url: "https://www.football365.com/manchester-united/rss2", tier: 2, dedicated: true}
@@ -54,6 +59,16 @@ sources:
   - {id: gn_tabloids, name: "Google News", type: gnews_rss, query: '"Manchester United" (site:dailymail.co.uk OR site:mirror.co.uk OR site:express.co.uk OR site:thesun.co.uk OR site:metro.co.uk)', tier: 2, dedicated: false}
   - {id: gn_sports_sites, name: "Google News", type: gnews_rss, query: '"Manchester United" (site:sportskeeda.com OR site:givemesport.com OR site:sportsmole.co.uk OR site:teamtalk.com OR site:90min.com OR site:goal.com OR site:footballinsider247.com)', tier: 2, dedicated: false}
   - {id: gn_quality, name: "Google News", type: gnews_rss, query: '"Manchester United" (site:talksport.com OR site:standard.co.uk OR site:independent.co.uk OR site:telegraph.co.uk OR site:thetimes.com OR site:nytimes.com)', tier: 2, dedicated: false}
+
+  # ---- Transfer (v1.22) ----
+  # Semua berita dari sumber di bawah berstatus golongan J (kecuali media A/B): baru dikirim bila mengutip jurnalis tepercaya.
+  # min_interval_minutes 5 supaya tidak menambah beban pencarian Google News tiap siklus.
+  - {id: gn_transfernewslive, name: "Google News", type: gnews_rss, query: '"Manchester United" site:transfernewslive.com', tier: 2, dedicated: false, min_interval_minutes: 5}
+  - {id: gn_transfer_sites, name: "Google News", type: gnews_rss, query: '"Manchester United" (site:footballtransfers.com OR site:transfermarkt.co.uk OR site:transfermarkt.com OR site:dailystar.co.uk OR site:planetfootball.com)', tier: 2, dedicated: false, min_interval_minutes: 5}
+  - {id: gn_transfer, name: "Google News", type: gnews_rss, query: 'Manchester United (transfer OR signing OR bid OR "here we go" OR "medical")', tier: 2, dedicated: false, min_interval_minutes: 5}
+  - {id: gn_transfer_journalists, name: "Google News", type: gnews_rss, query: '"Manchester United" ("Ben Jacobs" OR "Simon Stone" OR "Laurie Whitwell" OR "Samuel Luckhurst" OR "Matt Law" OR "Di Marzio")', tier: 2, dedicated: false, min_interval_minutes: 5}
+  - {id: transfer_tavern, name: "Football Transfer Tavern", type: rss, url: "https://footballtransfertavern.com/feed", tier: 2, dedicated: false, quiet: true}
+  - {id: football_shoot, name: "Football Shoot", type: rss, url: "https://footballshoot.com/feed", tier: 2, dedicated: false, quiet: true}
 
   # ---- Reddit (skor tinggi = berita sedang naik) ----
   - {id: reddit_reddevils, name: "Reddit", type: reddit, url: "https://www.reddit.com/r/reddevils/hot.json?limit=30&raw_json=1", tier: 2, dedicated: true, enabled: false, quiet: true}
