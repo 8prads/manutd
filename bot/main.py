@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from . import commands, digest, llm, matchday, opini, reminders, video, state as S, text as T
+from . import birthdays, commands, digest, llm, matchday, opini, reminders, video, state as S, text as T
 from .llm import make_summarizer
 from .pipeline import Pipeline
 from .sources import fetch_all
@@ -86,6 +86,7 @@ def main():
     state["feeds"] = {k: v for k, v in state["feeds"].items() if k in active}
     for name, job in (("ringkasan pagi", lambda: digest.run(tg, state, cfg, time.time(), pipe)),
                       ("pengingat pertandingan", lambda: matchday.run(tg, state, cfg, time.time())),
+                      ("ulang tahun", lambda: birthdays.run(tg, state, cfg, time.time())),
                       ("video YouTube", lambda: video.run(tg, state, cfg, env, time.time(), pipe.rel[0]))):
         try:
             job()
