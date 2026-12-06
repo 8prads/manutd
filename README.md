@@ -31,6 +31,7 @@ Mengumpulkan puluhan sumber, menyaring berita ganda, meringkasnya ke bahasa Indo
 - **Pelabelan otomatis**: `[BREAKING NEWS]`, `[RESMI]`, `[RUMOR]`, `[SPEKULASI]`, `[SIARAN]`, `[TRANSFER]`, `[CEDERA]`, `[INTERVIEW]`, `[PUNDIT]`, `[DRAMA]`, `[PERTANDINGAN]`, `[BERITA]`.
 - **Kontrol lewat Telegram**: `/status`, `/pause`, `/resume`, `/cooldown`, `/batas`, `/sumber`, `/terakhir`, `/menunggu`, `/pengingat`, `/opini`, `/ask`, `/blokir`, `/nama`, `/jurnalis`, `/daftar`, `/dibuang`, `/ai`, `/jadwal`, `/klasemen`, `/statistik`, `/diagnosa`. Semua balasan bot mengutip perintah Anda.
 - **Pengingat terjadwal**: mis. masa berlaku token GitHub, dikirim beberapa hari sebelum kedaluwarsa.
+- **Pengingat ulang tahun**: pemain Man Utd dan beberapa tokoh klub (daftar di `config/birthdays.yaml`) diingatkan 24 jam dan 1 jam sebelum 00.00 GMT pada tanggal lahirnya, dengan konversi jam ke WIB (00.00 GMT = 07.00 WIB). Orang yang berulang tahun di hari yang sama digabung dalam satu pesan.
 - **Peringatan kesehatan**: sumber yang mati dilaporkan dalam satu pesan gabungan, dan run yang gagal diberi tahu ke Telegram.
 - **Penjaga berita basi dan tidak relevan**: tanggal terbit diverifikasi dari halaman artikel, dan AI diminta menandai berita lama atau yang tidak berkaitan dengan Man Utd sehingga tidak ikut terkirim.
 
@@ -92,7 +93,7 @@ Setiap siklus berjalan sekitar satu menit. State (berita yang sudah dilihat, coo
 
 ```
 bot/            kode utama (pipeline, sumber, ringkasan, draf, video YouTube, Telegram)
-config/         settings.yaml (aturan) dan sources.yaml (daftar sumber)
+config/         settings.yaml (aturan), sources.yaml (daftar sumber), birthdays.yaml (tanggal lahir)
 scripts/        skrip simpan dan ambil state
 tests/          pengujian otomatis
 docs/           panduan pemasangan

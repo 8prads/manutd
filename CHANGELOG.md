@@ -2,6 +2,12 @@
 
 Setiap versi mencantumkan file yang berubah, supaya mudah menimpa file yang tepat di repo.
 
+## v1.23 - Pengingat ulang tahun
+- Modul baru `bot/birthdays.py` dan daftar `config/birthdays.yaml` (36 pemain dan 3 tokoh klub: pelatih kepala, pemilik bersama, legenda klub). Pesan `[ULANG TAHUN]` dikirim 24 jam sebelum 00.00 GMT pada tanggal lahir (= 07.00 WIB hari sebelumnya) dan 1 jam sebelumnya (= 06.00 WIB hari ulang tahun), memuat nama, peran, umur yang genap, dan jam GMT beserta konversi WIB. GMT dipakai tetap tanpa BST. Orang di tanggal yang sama digabung dalam satu pesan; tiap tahap dikirim sekali (`birthdays_sent` di state), dan pengingat yang terlambat melewati batas (`birthdays.grace_h24_minutes` 120, `birthdays.grace_h1_minutes` 30) dilewati.
+- `bot/main.py` memanggil modul ini bersama ringkasan pagi dan pengingat pertandingan; kegagalannya tidak menghentikan pengiriman berita.
+- Tes `test_integration.py` dan `test_safeguards.py` kini juga mematikan `birthdays.run`, supaya hasil tes tidak bergantung pada tanggal hari itu.
+- File: `bot/birthdays.py` (baru), `config/birthdays.yaml` (baru), `bot/main.py`, `tests/test_v123.py` (baru), `tests/test_integration.py`, `tests/test_safeguards.py`, `README.md`, `docs/PANDUAN.md`, `CHANGELOG.md`.
+
 ## v1.22 - Sumber transfer tambahan
 - Ditambahkan transfernewslive.com (Transfer News Live) lewat pencarian Google News per situs (`gn_transfernewslive`); situs ini tidak punya RSS yang terverifikasi, jadi tidak memakai alamat feed tebakan.
 - Sumber transfer baru: `gn_transfer_sites` (footballtransfers.com, transfermarkt, Daily Star, Planet Football), `gn_transfer` (kata kunci transfer, signing, bid, here we go, medical), `gn_transfer_journalists` (Ben Jacobs, Simon Stone, Laurie Whitwell, Samuel Luckhurst, Matt Law, Di Marzio), serta feed RSS Football Transfer Tavern dan Football Shoot (opsional, quiet).
