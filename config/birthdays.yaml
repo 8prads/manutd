@@ -1,0 +1,56 @@
+# ============================================================
+# Ulang tahun pemain dan tokoh penting Man Utd (untuk bot/birthdays.py).
+# lahir: TAHUN-BULAN-TANGGAL (pakai tanda kutip). peran: teks bebas yang tampil di pesan.
+# Pengingat dikirim 24 jam dan 1 jam sebelum 00.00 GMT pada tanggal lahir (= 07.00 WIB).
+# Tambah atau hapus orang cukup dengan mengedit satu baris. Diperbarui per Desember 2026
+# (daftar 23 pemain Premier League 2026/27, pemain U21 yang disebut klub, dan dua kiper pinjaman).
+# ============================================================
+people:
+  # ---- Pelatih dan tokoh klub ----
+  - {nama: "Mauricio Pochettino", peran: "Pelatih kepala", lahir: "1972-03-02"}
+  - {nama: "Sir Jim Ratcliffe", peran: "Pemilik bersama (INEOS)", lahir: "1952-10-18"}
+  - {nama: "Sir Alex Ferguson", peran: "Legenda klub, mantan manajer", lahir: "1941-12-31"}
+
+  # ---- Kiper ----
+  - {nama: "Senne Lammens", peran: "Kiper", lahir: "2002-07-07"}
+  - {nama: "Karl Darlow", peran: "Kiper", lahir: "1990-10-08"}
+  - {nama: "Tom Heaton", peran: "Kiper", lahir: "1986-04-15"}
+  - {nama: "Dermot Mee", peran: "Kiper", lahir: "2002-11-20"}
+  - {nama: "André Onana", peran: "Kiper, dipinjamkan", lahir: "1996-04-02"}
+  - {nama: "Altay Bayındır", peran: "Kiper, dipinjamkan", lahir: "1998-04-14"}
+
+  # ---- Bek ----
+  - {nama: "Diogo Dalot", peran: "Bek", lahir: "1999-03-18"}
+  - {nama: "Matthijs de Ligt", peran: "Bek", lahir: "1999-08-12"}
+  - {nama: "Harry Maguire", peran: "Bek", lahir: "1993-03-05"}
+  - {nama: "Lisandro Martínez", peran: "Bek", lahir: "1998-01-18"}
+  - {nama: "Noussair Mazraoui", peran: "Bek", lahir: "1997-11-14"}
+  - {nama: "Luke Shaw", peran: "Bek", lahir: "1995-07-12"}
+  - {nama: "Patrick Dorgu", peran: "Bek", lahir: "2004-10-26"}
+  - {nama: "Leny Yoro", peran: "Bek", lahir: "2005-11-13"}
+  - {nama: "Ayden Heaven", peran: "Bek", lahir: "2006-09-22"}
+  - {nama: "Harry Amass", peran: "Bek", lahir: "2007-03-16"}
+  - {nama: "Diego León", peran: "Bek", lahir: "2007-04-03"}
+  - {nama: "Godwill Kukonki", peran: "Bek", lahir: "2008-02-06"}
+
+  # ---- Gelandang ----
+  - {nama: "Bruno Fernandes", peran: "Gelandang, kapten", lahir: "1994-09-08"}
+  - {nama: "Mason Mount", peran: "Gelandang", lahir: "1999-01-10"}
+  - {nama: "Manuel Ugarte", peran: "Gelandang", lahir: "2001-04-11"}
+  - {nama: "Youri Tielemans", peran: "Gelandang", lahir: "1997-05-07"}
+  - {nama: "Carlos Baleba", peran: "Gelandang", lahir: "2004-01-03"}
+  - {nama: "Andrey Santos", peran: "Gelandang", lahir: "2004-05-03"}
+  - {nama: "Kobbie Mainoo", peran: "Gelandang", lahir: "2005-04-19"}
+  - {nama: "Tyler Fletcher", peran: "Gelandang", lahir: "2007-03-19"}
+  - {nama: "Jim Thwaites", peran: "Gelandang", lahir: "2007-12-20"}
+  - {nama: "Cristian Orozco", peran: "Gelandang", lahir: "2008-07-13"}
+
+  # ---- Penyerang ----
+  - {nama: "Matheus Cunha", peran: "Penyerang", lahir: "1999-05-27"}
+  - {nama: "Bryan Mbeumo", peran: "Penyerang", lahir: "1999-08-07"}
+  - {nama: "Benjamin Šeško", peran: "Penyerang", lahir: "2003-05-31"}
+  - {nama: "Joshua Zirkzee", peran: "Penyerang", lahir: "2001-05-22"}
+  - {nama: "Amad Diallo", peran: "Penyerang", lahir: "2002-07-11"}
+  - {nama: "Marcus Rashford", peran: "Penyerang", lahir: "1997-10-31"}
+  - {nama: "Shea Lacey", peran: "Penyerang", lahir: "2007-04-14"}
+  - {nama: "Tynan Thompson", peran: "Penyerang", lahir: "2008-04-17"}
