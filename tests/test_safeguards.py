@@ -60,7 +60,7 @@ class TestSafeguards(unittest.TestCase):
         tg = tp.FakeTG()
         pipe = tp.Pipeline(CFG, S.new_state(), tg, lambda s: "Casemiro menyepakati kontrak baru dengan klub.",
                            now=tp.CLOCK, log=lambda *a: None)
-        pipe.ingest([tp.item("Casemiro agrees new contract", "BBC Sport", tier=1)])
+        pipe.ingest([tp.item("Casemiro agrees new contract", "MUFC Latest", tier=1)])
         pipe.dispatch()
         self.assertEqual(len(tg.sent), 1)
 
@@ -128,7 +128,7 @@ class TestSafeguards(unittest.TestCase):
         ok = ("ok", 1)
         env = {"DRY_RUN": "1", "STATE_PATH": path}
         summ = lambda s: "Ringkasan berita Manchester United yang cukup panjang untuk lolos pembersihan."
-        with mock.patch.dict(os.environ, env), mock.patch("builtins.print") as pr, mock.patch.object(M.matchday, "run"), \
+        with mock.patch.dict(os.environ, env), mock.patch("builtins.print") as pr, mock.patch.object(M.matchday, "run"), mock.patch.object(M.birthdays, "run"), \
                 mock.patch.object(M, "make_summarizer", return_value=summ), \
                 mock.patch.object(M, "load_yaml", side_effect=lambda n: CFG if n == "settings.yaml" else
                                   {"sources": [{"id": "BBC Sport", "name": "BBC Sport", "type": "rss"},
