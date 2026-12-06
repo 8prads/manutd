@@ -78,6 +78,8 @@ Jadwal cadangan dari GitHub (tiap 15 menit) sudah ada di workflow dan aman berja
 
 **Tanya jawab:** balas (quote) sebuah berita lalu kirim `/ask <pertanyaan>` atau `/tanya <pertanyaan>`, misalnya `/ask siapa saja 13 pemain itu?`. Jawaban dua bahasa (maksimal 900 karakter per bahasa) disusun hanya dari isi artikel yang tersimpan di bot (sampai 48 jam setelah dikirim); bila artikel berbayar atau tidak terbaca, bot hanya memakai ringkasannya dan mengatakannya. Bot tidak mencari di internet. Bila pesan yang dikutip bukan berita dari bot, jawaban memakai teks pesan itu saja.
 
+**Pengingat ulang tahun:** daftar pemain dan tokoh klub ada di `config/birthdays.yaml` (nama, peran, tanggal lahir `TAHUN-BULAN-TANGGAL`); tambah atau hapus orang dengan mengedit satu baris, terutama saat ada transfer atau pergantian staf. Pesan `[ULANG TAHUN]` dikirim 24 jam sebelum 00.00 GMT pada tanggal lahir (07.00 WIB hari sebelumnya) dan 1 jam sebelumnya (06.00 WIB di hari ulang tahun); keduanya menyebut jam GMT beserta konversi WIB. GMT dipakai tetap (tanpa BST), jadi 00.00 GMT selalu 07.00 WIB. Orang yang berulang tahun di hari yang sama digabung dalam satu pesan. Bila run terlambat lebih dari 2 jam (pengingat 24 jam) atau 30 menit (pengingat 1 jam), pengingat itu dilewati agar tidak terkirim saat sudah tidak relevan; ubah lewat `birthdays.grace_h24_minutes` dan `birthdays.grace_h1_minutes` di `config/settings.yaml` bila perlu.
+
 **Pengingat token:** bot mengirim pengingat 3 hari sebelum token kedaluwarsa (default 10 November 2027, jam 09:00 WIB). Setelah memperbarui token, atur tanggal baru dengan `/pengingat token_github 2028-11-10`, atau ubah `kedaluwarsa` di `config/settings.yaml`.
 
 Perintah dibaca setiap siklus, jadi balasannya paling lama sekitar 5 menit.
